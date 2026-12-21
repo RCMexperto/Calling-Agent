@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Calling Agent</title>
+    <meta name="description" content="Outbound AI voice calling, TCPA compliance gate, live monitoring, and RCM audit booking platform." />
+    <meta property="og:title" content="AI Calling Agent" />
+    <meta property="og:description" content="Outbound AI voice calling, TCPA compliance gate, live monitoring, and RCM audit booking platform." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      (function () {
+        window.addEventListener('error', function (event) {
+          if (event && typeof event.filename === 'string' && event.filename.indexOf('chrome-extension://') === 0) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+          }
+        }, true);
+        try {
+          var own = Object.getOwnPropertyDescriptor(window, 'fetch');
+          var proto = Object.getPrototypeOf(window);
+          var protoDesc = proto ? Object.getOwnPropertyDescriptor(proto, 'fetch') : null;
+          var desc = own || protoDesc;
+          if (desc && desc.get && !desc.set && (!own || own.configurable)) {
+            var origGet = desc.get;
+            var overrideFetch = null;
+            Object.defineProperty(window, 'fetch', {
+              configurable: true,
+              enumerable: true,
+              get: function () {
+                return overrideFetch || origGet.call(window);
+              },
+              set: function (val) {
+                if (typeof val === 'function') {
+                  overrideFetch = val;
+                }
+              }
+            });
+          }
+        } catch (_) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-sky-100 selection:text-sky-900">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
